@@ -3,12 +3,22 @@ import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog";
 
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
+import { usePortalContainer } from "@/context/PortalContainerContext";
 
 const AlertDialog = AlertDialogPrimitive.Root;
 
 const AlertDialogTrigger = AlertDialogPrimitive.Trigger;
 
-const AlertDialogPortal = AlertDialogPrimitive.Portal;
+// Same fix as dialog.tsx's DialogPortal -- see PortalContainerContext.tsx.
+// Without this, the delete-confirmation dialog would have the identical
+// invisible-when-embedded bug as the create-connection Dialog.
+const AlertDialogPortal = ({
+  container,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Portal>) => {
+  const portalContainer = usePortalContainer();
+  return <AlertDialogPrimitive.Portal container={container ?? portalContainer ?? undefined} {...props} />;
+};
 
 const AlertDialogOverlay = React.forwardRef<
   React.ElementRef<typeof AlertDialogPrimitive.Overlay>,

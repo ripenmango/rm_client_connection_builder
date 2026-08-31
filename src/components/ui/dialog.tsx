@@ -3,12 +3,24 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { usePortalContainer } from "@/context/PortalContainerContext";
 
 const Dialog = DialogPrimitive.Root;
 
 const DialogTrigger = DialogPrimitive.Trigger;
 
-const DialogPortal = DialogPrimitive.Portal;
+// Wraps the raw primitive (rather than re-exporting it directly) so every
+// usage -- including the one inside DialogContent below -- automatically
+// mounts inside the shadow root when embedded, instead of Radix's default
+// document.body. See PortalContainerContext.tsx for the full why. An
+// explicit `container` prop, if ever passed, still wins.
+const DialogPortal = ({
+  container,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Portal>) => {
+  const portalContainer = usePortalContainer();
+  return <DialogPrimitive.Portal container={container ?? portalContainer ?? undefined} {...props} />;
+};
 
 const DialogClose = DialogPrimitive.Close;
 

@@ -1,4 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+/* See rm-form-builder/src/styles.css's identical comment -- Sonner's
+ * <Toaster/> renders its toast DOM in-tree (no portal) but injects its
+ * required CSS into document.head via its own JS, which can't reach
+ * inside this app's Shadow DOM once embedded in the shell. Toasts were
+ * rendering completely unstyled/invisible. Importing it here bundles it
+ * into this app's own compiled stylesheet instead, which IS loaded
+ * inside the shadow root (see web-component-entry.tsx's <link>). */
+@import 'sonner/dist/styles.css';
 
 @tailwind base;
 @tailwind components;

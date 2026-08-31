@@ -15,6 +15,7 @@ import App from "./App";
 import "./index.css";
 import { ThemeProvider } from "./hooks/useTheme";
 import { setUnauthorizedHandler } from "./lib/apiClient";
+import { PortalContainerContext } from "./context/PortalContainerContext";
 
 /** Minimal local copy of rm_client_core's RipenAppContext shape (Section
  * 16). Not imported from the shell repo -- apps stay decoupled from the
@@ -84,13 +85,15 @@ class RmConnectionBuilderElement extends HTMLElement {
 
     this.root = createRoot(mountPoint);
     this.root.render(
-      <ThemeProvider hostElement={this}>
-        <App
-          embedded
-          initialPath={initialPath}
-          onRouterReady={(navigate) => (this.internalNavigate = navigate)}
-        />
-      </ThemeProvider>,
+      <PortalContainerContext.Provider value={this.shadow}>
+        <ThemeProvider hostElement={this}>
+          <App
+            embedded
+            initialPath={initialPath}
+            onRouterReady={(navigate) => (this.internalNavigate = navigate)}
+          />
+        </ThemeProvider>
+      </PortalContainerContext.Provider>,
     );
   }
 
