@@ -10,6 +10,14 @@
  * yet, so ConnectionFormDialog.tsx shows it in the picker but disables
  * "Connect" for oauth2 definitions rather than pretending an unbuilt flow
  * works.
+ *
+ * `demo` mirrors rm_connection_manager's seed_connection_definitions.py
+ * exactly (provider/connectionType/schema field name+label+placeholder) --
+ * it exists purely so rm_connector_demo's `demo.echo_with_connection` node
+ * has a real, resolvable Connection to pick in the Flow Builder's
+ * `connectionId` field. authenticationType 'none' / trustLevel 'system'
+ * means it behaves like any other provider here (only 'oauth2' is
+ * special-cased in ConnectionFormDialog.tsx) -- no extra UI branch needed.
  */
 import type { ConnectionDefinition } from '@/types/connection';
 
@@ -94,6 +102,20 @@ export const mockConnectionDefinitions: ConnectionDefinition[] = [
       fields: [
         { name: 'client_id', type: 'string', required: true, label: 'Client ID' },
         { name: 'client_secret', type: 'secret', required: true, label: 'Client Secret' },
+      ],
+    },
+  },
+  {
+    provider: 'demo',
+    name: 'RipenMango Demo Connector',
+    version: '1.0',
+    connectionType: 'demo',
+    authenticationType: 'none',
+    trustLevel: 'system',
+    isActive: true,
+    schema: {
+      fields: [
+        { name: 'note', type: 'string', required: false, label: 'Note', placeholder: 'Optional label for this demo connection' },
       ],
     },
   },
